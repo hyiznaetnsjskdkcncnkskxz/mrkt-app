@@ -1,1 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MRKT</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root {
+    --bg: #ffffff;
+    --text: #111111;
+    --card: #f3f3f3;
+    --accent: #2ea6ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#111; --text:#eee; --card:#1d1d1d; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+  }
+  h1 { font-size: 20px; margin: 0 0 16px; }
+  .item {
+    background: var(--card); border-radius: 14px;
+    padding: 14px; margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .info b { display: block; font-size: 16px; }
+  .info span { font-size: 13px; opacity: .7; }
+  button {
+    background: var(--accent); color: #fff; border: none;
+    border-radius: 10px; padding: 10px 16px; font-size: 14px;
+  }
+</style>
+</head>
+<body>
+  <h1>🎁 MRKT — каталог NFT-подарков</h1>
+  <div id="list"></div>
+
+<script>
+  const tg = window.Telegram.WebApp;
+  tg.ready();
+  tg.expand();
+
+  const ITEMS = [
+    { name: "Плюшевый мишка", price: "150 ⭐" },
+    { name: "Кольцо", price: "300 ⭐" },
+    { name: "Ракета", price: "500 ⭐" },
+  ];
+
+  const list = document.getElementById("list");
+  ITEMS.forEach((it) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `
+      <div class="info">
+        <b>${it.name}</b>
+        <span>${it.price}</span>
+      </div>
+      <button>Купить</button>
+    `;
+    row.querySelector("button").onclick = () => {
+      tg.sendData(JSON.stringify({ item: it.name, price: it.price }));
+      tg.close();
+    };
+    list.appendChild(row);
+  });
+</script>
+</body>
+</html>
 
